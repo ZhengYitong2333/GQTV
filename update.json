@@ -1,0 +1,8 @@
+{
+  "version_code": 33622048,
+  "version_name": "2.1.8-32",
+  "download_url": "https://github.com/ZhengYitong2333/GQTV/releases/download/v2.1.8-32/GQTV.apk",
+  "apk_name": "GQTV.apk",
+  "message": "源目录支持远程更新，播放中可用媒体上一首/下一首快捷换源。",
+  "source_catalog_url": "https://raw.githubusercontent.com/ZhengYitong2333/GQTV/main/source-catalog.json"
+}

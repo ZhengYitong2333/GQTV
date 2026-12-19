@@ -201,6 +201,14 @@ class MainActivity : FragmentActivity(), Request.RequestListener, OnSharedPrefer
             return false
         }
         when (code) {
+            KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_REWIND,
+            KeyEvent.KEYCODE_F1 -> {
+                if (onRelease) changeSource(-1)
+            }
+            KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD,
+            KeyEvent.KEYCODE_F2 -> {
+                if (onRelease) changeSource(1)
+            }
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER,
             KeyEvent.KEYCODE_DPAD_LEFT -> if (onRelease) openBrowser()
             KeyEvent.KEYCODE_DPAD_RIGHT -> if (onRelease) openSettings()
@@ -230,6 +238,13 @@ class MainActivity : FragmentActivity(), Request.RequestListener, OnSharedPrefer
             else -> return false
         }
         return true
+    }
+
+    private fun changeSource(delta: Int) {
+        val position = player.switchSource(delta)
+        val message = position?.let { getString(R.string.source_switched, it.first, it.second) }
+            ?: getString(R.string.source_switch_failed)
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
     override fun onSharedPreferenceChanged(key: String) {

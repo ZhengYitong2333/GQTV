@@ -184,7 +184,7 @@ class ApiClient {
     }
 
     companion object {
-        const val HOST = "https://gitee.com/lizongying/my-tv/raw/"
-        const val DOWNLOAD_HOST = "https://gitee.com/lizongying/my-tv/releases/download/"
+        const val HOST = "https://raw.githubusercontent.com/ZhengYitong2333/GQTV/main/"
+        const val DOWNLOAD_HOST = "https://github.com/ZhengYitong2333/GQTV/releases/download/"
     }
 }

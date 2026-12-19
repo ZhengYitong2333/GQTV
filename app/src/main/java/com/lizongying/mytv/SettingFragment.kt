@@ -19,7 +19,9 @@ import com.lizongying.mytv.api.YSP
 import com.lizongying.mytv.databinding.SettingBinding
 import com.lizongying.mytv.requests.ReleaseRequest
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 class SettingFragment : DialogFragment() {
@@ -58,6 +60,7 @@ class SettingFragment : DialogFragment() {
         }
         ui.more.setOnClickListener { showPage(true, R.id.check_version) }
         ui.checkVersion.setOnClickListener { checkUpdate(ui) }
+        ui.refreshSources.setOnClickListener { refreshSources(ui) }
         ui.clear.setOnClickListener {
             ConfirmationFragment.reset(getString(R.string.confirm_reset)).show(childFragmentManager, "confirm")
         }
@@ -150,6 +153,25 @@ class SettingFragment : DialogFragment() {
     }
 
     private var checkingUpdate = false
+
+    private fun refreshSources(ui: SettingBinding) {
+        if (refreshingSources) return
+        refreshingSources = true
+        ui.refreshSources.setText(R.string.refreshing_sources)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { SourceCatalog.refresh(requireContext()) }
+            refreshingSources = false
+            if (!isAdded) return@launch
+            ui.refreshSources.setText(R.string.refresh_sources)
+            val message = when (result) {
+                is SourceCatalog.RefreshResult.Success -> getString(R.string.sources_refreshed, result.channels)
+                is SourceCatalog.RefreshResult.Failure -> getString(R.string.sources_refresh_failed, result.reason)
+            }
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private var refreshingSources = false
 
     internal fun confirmAction(reset: Boolean, version: String?) {
         if (version != null) UpdateManager.startDownload(requireContext(), version)

@@ -18,7 +18,7 @@ package com.lizongying.mytv
 
 /** Ordered fallback lines for [alias]; the 凤凰 group carries no alias and has none. */
 internal fun backupSource(alias: String): List<String>? =
-    if (alias.isEmpty()) null else backupStreams[alias]
+    if (alias.isEmpty()) null else SourceCatalog.lookup(alias, backupStreams[alias])
 
 internal val backupStreams: Map<String, List<String>> = mapOf(
     // ---- 央视 --------------------------------------------------------------

@@ -31,6 +31,8 @@
                 android:layout_marginLeft="12dp" android:layout_marginBottom="7dp" android:textColor="#DEE9F1" android:textSize="13sp" />
             <Button android:id="@+id/check_version" style="@style/TvRow" android:text="@string/check_version" />
             <View style="@style/TvRule" />
+            <Button android:id="@+id/refresh_sources" style="@style/TvRow" android:text="@string/refresh_sources" />
+            <View style="@style/TvRule" />
             <Button android:id="@+id/clear" style="@style/TvRow" android:text="@string/clear" />
             <View style="@style/TvRule" />
             <Button android:id="@+id/exit" style="@style/TvRow" android:text="@string/exit" />

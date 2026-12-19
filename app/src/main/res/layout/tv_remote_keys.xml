@@ -8,4 +8,6 @@
     <TextView android:id="@+id/confirm" style="@style/TvKeyCaption" android:text="@string/key_tune" />
     <TextView style="@style/TvKey" android:layout_marginStart="10dp" android:text="@string/key_return_arrow" />
     <TextView android:id="@+id/back" style="@style/TvKeyCaption" android:text="@string/key_close" />
+    <TextView style="@style/TvKey" android:layout_marginStart="10dp" android:text="媒体键" />
+    <TextView style="@style/TvKeyCaption" android:text="@string/key_source" />
 </LinearLayout>

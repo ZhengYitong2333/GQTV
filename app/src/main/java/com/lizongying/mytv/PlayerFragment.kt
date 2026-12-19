@@ -310,6 +310,37 @@ class PlayerFragment : Fragment(R.layout.player), Player.Listener {
         return advanceBackup()
     }
 
+    /** Switch to the next or previous fallback line without changing channel. */
+    internal fun switchSource(delta: Int): Pair<Int, Int>? {
+        val model = channel ?: return null
+        val lines = lookupBackup(model.getTV().alias).orEmpty()
+        if (lines.isEmpty()) return null
+        backupLines = lines
+        val current = if (usingBackup) backupLine.coerceIn(0, lines.lastIndex) else -1
+        val next = if (current < 0) {
+            if (delta < 0) lines.lastIndex else 0
+        } else {
+            ((current + delta) % lines.size + lines.size) % lines.size
+        }
+        saveObservation("manual_source_switch")
+        observation = null
+        timing?.finish("manual_source_switch")
+        timing = TuneTiming(model.getTV().alias.ifEmpty { model.getTV().title }, false).also { model.tuneId = it.id }
+        tuneStarted = SystemClock.elapsedRealtime()
+        media = null
+        primaryStillAvailable = false
+        remainingLines = (0 until lines.size).map { (next + it) % lines.size }.iterator()
+        retriedLine = false
+        failures = 0
+        avcCompat = false
+        softwareVideo = false
+        recoveredLiveWindow = false
+        Request.stopPlaybackRequests()
+        player?.stop()
+        player?.clearMediaItems()
+        return if (advanceBackup()) (next + 1) to lines.size else null
+    }
+
     private fun advanceBackup(): Boolean {
         val remaining = remainingLines ?: return false
         if (!remaining.hasNext()) return false
