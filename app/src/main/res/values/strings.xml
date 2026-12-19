@@ -40,7 +40,7 @@
     <string name="key_confirm">确认</string>
     <string name="key_tune">换台</string>
     <string name="key_close">收起</string>
-    <string name="key_source">上一首/下一首换源</string>
+    <string name="key_source">换源</string>
     <string name="key_back">返回</string>
     <string name="channel_position">%1$02d 台 · %2$s</string>
     <string name="live_label">直播</string>
