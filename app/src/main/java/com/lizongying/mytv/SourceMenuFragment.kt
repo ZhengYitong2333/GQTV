@@ -10,6 +10,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import com.lizongying.mytv.databinding.SourceMenuBinding
 import java.util.Locale
+import kotlin.math.roundToInt
 
 class SourceMenuFragment : DialogFragment() {
     private var binding: SourceMenuBinding? = null
@@ -60,6 +61,11 @@ class SourceMenuFragment : DialogFragment() {
     override fun onStart() {
         super.onStart()
         styleSettingsWindow()
+        val metrics = resources.displayMetrics
+        val width = (metrics.widthPixels * .42f).roundToInt()
+            .coerceAtLeast((520 * metrics.density).roundToInt())
+            .coerceAtMost((metrics.widthPixels * .72f).toInt())
+        requireDialog().window?.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT)
         val options = requireView().findViewById<ViewGroup>(R.id.options)
         options.getChildAt(0)?.requestFocus()
         requireDialog().setOnKeyListener { _, code, event ->

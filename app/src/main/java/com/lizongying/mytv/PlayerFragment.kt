@@ -323,7 +323,7 @@ class PlayerFragment : Fragment(R.layout.player), Player.Listener {
         val records = SP.routeRecords(model.getTV().pid)
         return lines.mapIndexed { index, url ->
             SourceChoice(index, url, records[url].orEmpty().asReversed()
-                .firstOrNull { it.frameMs != null }?.frameMs)
+                .firstOrNull { it.frameMs != null }?.frameMs ?: SourceCatalog.measuredFrameMs(url))
         }
     }
 
