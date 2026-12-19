@@ -26,7 +26,7 @@ class SourceMenuFragment : DialogFragment() {
         binding = ui
         val player = (requireActivity() as MainActivity).playbackSettings()
         val choices = player.sourceChoices()
-            .sortedByDescending { it.index }
+            .sortedBy { it.index }
         ui.details.text = getString(R.string.source_menu_details, choices.size)
         ui.details.isVisible = choices.isNotEmpty()
         if (choices.isEmpty()) {
