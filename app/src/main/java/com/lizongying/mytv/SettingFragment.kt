@@ -1,5 +1,7 @@
 package com.lizongying.mytv
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
@@ -123,6 +125,11 @@ class SettingFragment : DialogFragment() {
 
     private fun checkUpdate(ui: SettingBinding) {
         if (checkingUpdate) return
+        if (Build.VERSION.SDK_INT >= 33 &&
+            requireContext().checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTIFICATION_PERMISSION_REQUEST)
+        }
         checkingUpdate = true
         ui.checkVersion.setText(R.string.checking)
         viewLifecycleOwner.lifecycleScope.launch {
@@ -197,7 +204,10 @@ class SettingFragment : DialogFragment() {
         super.onDestroyView()
     }
 
-    companion object { const val TAG = "SettingFragment" }
+    companion object {
+        const val TAG = "SettingFragment"
+        private const val NOTIFICATION_PERMISSION_REQUEST = 701
+    }
 }
 
 internal fun DialogFragment.styleSettingsWindow() {
