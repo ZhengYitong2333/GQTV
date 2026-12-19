@@ -214,7 +214,8 @@ class MainActivity : FragmentActivity(), Request.RequestListener, OnSharedPrefer
                 !sourceChanged && event.eventTime - sourcePressAt >= 450
             ) {
                 sourceChanged = true
-                changeSource(if (code == KeyEvent.KEYCODE_DPAD_LEFT) -1 else 1)
+                if (code == KeyEvent.KEYCODE_DPAD_RIGHT) openSourceMenu()
+                else changeSource(-1)
                 return true
             }
             if (sourceHeldKey == code && event.action == KeyEvent.ACTION_UP) {
@@ -272,6 +273,13 @@ class MainActivity : FragmentActivity(), Request.RequestListener, OnSharedPrefer
         val message = position?.let { getString(R.string.source_switched, it.first, it.second) }
             ?: getString(R.string.source_switch_failed)
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun openSourceMenu() {
+        if (supportFragmentManager.isStateSaved ||
+            supportFragmentManager.findFragmentByTag(SourceMenuFragment.TAG) != null
+        ) return
+        SourceMenuFragment().show(supportFragmentManager, SourceMenuFragment.TAG)
     }
 
     override fun onSharedPreferenceChanged(key: String) {

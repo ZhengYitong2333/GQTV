@@ -41,6 +41,12 @@ class PlayerFragment : Fragment(R.layout.player), Player.Listener {
     private var observation: RouteObservation? = null
     private var nextCheckpoint = 0L
 
+    internal data class SourceChoice(
+        val index: Int,
+        val url: String,
+        val frameMs: Long?,
+    )
+
     private fun saveObservation(reason: String) {
         val sample = observation ?: return
         SP.saveRoute(sample.pid, sample.route, sample.snapshot(SystemClock.elapsedRealtime(), reason))
@@ -311,17 +317,35 @@ class PlayerFragment : Fragment(R.layout.player), Player.Listener {
     }
 
     /** Switch to the next or previous fallback line without changing channel. */
+    internal fun sourceChoices(): List<SourceChoice> {
+        val model = channel ?: return emptyList()
+        val lines = lookupBackup(model.getTV().alias).orEmpty()
+        val records = SP.routeRecords(model.getTV().pid)
+        return lines.mapIndexed { index, url ->
+            SourceChoice(index, url, records[url].orEmpty().asReversed()
+                .firstOrNull { it.frameMs != null }?.frameMs)
+        }
+    }
+
     internal fun switchSource(delta: Int): Pair<Int, Int>? {
         val model = channel ?: return null
         val lines = lookupBackup(model.getTV().alias).orEmpty()
         if (lines.isEmpty()) return null
-        backupLines = lines
         val current = if (usingBackup) backupLine.coerceIn(0, lines.lastIndex) else -1
         val next = if (current < 0) {
             if (delta < 0) lines.lastIndex else 0
         } else {
             ((current + delta) % lines.size + lines.size) % lines.size
         }
+        return switchSourceTo(next)
+    }
+
+    internal fun switchSourceTo(index: Int): Pair<Int, Int>? {
+        val model = channel ?: return null
+        val lines = lookupBackup(model.getTV().alias).orEmpty()
+        if (lines.isEmpty()) return null
+        backupLines = lines
+        val next = index.coerceIn(0, lines.lastIndex)
         saveObservation("manual_source_switch")
         observation = null
         timing?.finish("manual_source_switch")
