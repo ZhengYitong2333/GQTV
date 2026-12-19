@@ -34,6 +34,9 @@ class MainActivity : FragmentActivity(), Request.RequestListener, OnSharedPrefer
     private var resumed = false
     private var heldKey: Int? = null
     private var previewPosition: Int? = null
+    private var sourceHeldKey: Int? = null
+    private var sourcePressAt = 0L
+    private var sourceChanged = false
     private var lastPreview = 0L
     private var requestedErrorVisible: Boolean? = null
     private var lastBack = -2_000L
@@ -199,6 +202,30 @@ class MainActivity : FragmentActivity(), Request.RequestListener, OnSharedPrefer
                 return true
             }
             return false
+        }
+        if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                sourceHeldKey = code
+                sourcePressAt = event.eventTime
+                sourceChanged = false
+                return true
+            }
+            if (sourceHeldKey == code && event.action == KeyEvent.ACTION_DOWN &&
+                !sourceChanged && event.eventTime - sourcePressAt >= 450
+            ) {
+                sourceChanged = true
+                changeSource(if (code == KeyEvent.KEYCODE_DPAD_LEFT) -1 else 1)
+                return true
+            }
+            if (sourceHeldKey == code && event.action == KeyEvent.ACTION_UP) {
+                val switched = sourceChanged
+                sourceHeldKey = null
+                sourceChanged = false
+                if (!switched && onRelease) {
+                    if (code == KeyEvent.KEYCODE_DPAD_LEFT) openBrowser() else openSettings()
+                }
+                return true
+            }
         }
         when (code) {
             KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_REWIND,

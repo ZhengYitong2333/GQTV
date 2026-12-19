@@ -23,18 +23,17 @@ internal fun backupSource(alias: String): List<String>? =
 internal val backupStreams: Map<String, List<String>> = mapOf(
     // ---- 央视 --------------------------------------------------------------
     "CCTV1" to listOf(
+        "http://222.223.41.27:8888/hls/1/index.m3u8",
         "http://221.7.175.154:8445/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0",
         "http://74.91.26.218:82/live/cctv1hd.m3u8", // 720p
-        "http://222.223.41.27:8888/hls/1/index.m3u8",
         "http://38.75.136.137:98/gslb/dsdqpub/cctv1hd.m3u8?auth=testpub",
-        "http://1.24.39.180:9003/hls/1/index.m3u8",
     ),
     // 2026-11-25: exclude the shopping redirect and quarantine unverified ad feeds
     // for CCTV-2/8/9. Keep the independently verified CCTV-1 route.
     "CCTV2" to listOf(
+        "http://222.223.41.27:8888/hls/2/index.m3u8",
         "http://173.208.212.130:8181/1080p/cctv2.m3u8", // Actual 720p/AAC, channel logo checked 2026-11-25.
         "http://204.12.221.218:8181/3m1080p/cctv2.m3u8", // Actual 720p/AAC; separate resolved origin.
-        "http://222.223.41.27:8888/hls/2/index.m3u8",
     ),
     "CCTV3" to listOf(
         "http://74.91.26.218:82/live/cctv3hd.m3u8", // 720p
@@ -47,9 +46,8 @@ internal val backupStreams: Map<String, List<String>> = mapOf(
         "http://222.223.41.27:8888/hls/4/index.m3u8",
     ),
     "CCTV5" to listOf(
-        "http://38.75.136.137:98/gslb/dsdqpub/cctv5hd.m3u8?auth=testpub",
         "http://222.223.41.27:8888/hls/5/index.m3u8",
-        "http://1.24.39.180:9003/hls/5/index.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/cctv5hd.m3u8?auth=testpub",
     ),
     "CCTV5+" to listOf(
         "http://221.7.175.154:8445/tsfile/live/1018_1.m3u8?key=txiptv&playlive=1&authid=0",
@@ -75,13 +73,11 @@ internal val backupStreams: Map<String, List<String>> = mapOf(
     "CCTV8" to listOf(
         "http://173.208.234.146/live/cctv8.m3u8", // Candidate: actual 1080p/AAC, native CCTV-8 logo verified.
         "http://222.223.41.27:8888/hls/8/index.m3u8",
-        "http://183.129.255.66:8480/hls/9/index.m3u8",
     ),
     "CCTV9" to listOf(
-        "http://38.75.136.137:98/gslb/dsdqpub/cctv9hd.m3u8?auth=testpub",
         "http://221.7.175.154:8445/tsfile/live/1007_1.m3u8?key=txiptv&playlive=1&authid=0",
         "http://222.223.41.27:8888/hls/9/index.m3u8",
-        "http://1.24.39.180:9003/hls/9/index.m3u8",
+        "http://38.75.136.137:98/gslb/dsdqpub/cctv9hd.m3u8?auth=testpub",
     ),
     "CCTV10" to listOf(
         "http://38.75.136.137:98/gslb/dsdqpub/cctv10hd.m3u8?auth=testpub",
