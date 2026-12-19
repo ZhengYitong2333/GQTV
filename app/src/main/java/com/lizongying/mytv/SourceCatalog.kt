@@ -13,6 +13,7 @@ import java.net.URL
  */
 internal object SourceCatalog {
     const val CATALOG_URL = "https://raw.githubusercontent.com/ZhengYitong2333/GQTV/main/source-catalog.json"
+    private const val CURRENT_CATALOG_VERSION = 3
     private const val PREFS = "gqtv_source_catalog"
     private const val JSON_KEY = "json"
     private const val UPDATED_KEY = "updated_at"
@@ -29,8 +30,10 @@ internal object SourceCatalog {
         val preferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val json = preferences.getString(JSON_KEY, null) ?: return
         val parsed = parse(json) ?: return
-        remote = parsed.channels
-        lastUpdatedAt = preferences.getString(UPDATED_KEY, parsed.updatedAt)
+        if (parsed.version >= CURRENT_CATALOG_VERSION) {
+            remote = parsed.channels
+            lastUpdatedAt = preferences.getString(UPDATED_KEY, parsed.updatedAt)
+        }
     }
 
     fun refresh(context: Context): RefreshResult {
@@ -63,6 +66,9 @@ internal object SourceCatalog {
                     .putString(JSON_KEY, text)
                     .putString(UPDATED_KEY, parsed.updatedAt)
                     .apply()
+                if (parsed.version < CURRENT_CATALOG_VERSION) {
+                    return RefreshResult.Failure("catalog version ${parsed.version} is older than $CURRENT_CATALOG_VERSION")
+                }
                 remote = parsed.channels
                 lastUpdatedAt = parsed.updatedAt
                 RefreshResult.Success(parsed.channels.size, parsed.updatedAt)
@@ -87,10 +93,10 @@ internal object SourceCatalog {
             alias to urls
         }
         require(channels.isNotEmpty())
-        ParsedCatalog(channels, root.get("updated_at")?.asString)
+        ParsedCatalog(root.get("version")?.asInt ?: 1, channels, root.get("updated_at")?.asString)
     }.getOrNull()
 
-    data class ParsedCatalog(val channels: Map<String, List<String>>, val updatedAt: String?)
+    data class ParsedCatalog(val version: Int, val channels: Map<String, List<String>>, val updatedAt: String?)
 
     sealed interface RefreshResult {
         data class Success(val channels: Int, val updatedAt: String?) : RefreshResult
