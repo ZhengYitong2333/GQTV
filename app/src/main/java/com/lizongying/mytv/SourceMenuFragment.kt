@@ -9,6 +9,7 @@ import android.widget.Button
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import com.lizongying.mytv.databinding.SourceMenuBinding
+import com.lizongying.mytv.databinding.SourceMenuRowBinding
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -25,8 +26,7 @@ class SourceMenuFragment : DialogFragment() {
         binding = ui
         val player = (requireActivity() as MainActivity).playbackSettings()
         val choices = player.sourceChoices()
-            .sortedWith(compareByDescending<PlayerFragment.SourceChoice> { it.frameMs ?: Long.MIN_VALUE }
-                .thenByDescending { it.index })
+            .sortedByDescending { it.index }
         ui.details.text = getString(R.string.source_menu_details, choices.size)
         ui.details.isVisible = choices.isNotEmpty()
         if (choices.isEmpty()) {
@@ -37,15 +37,17 @@ class SourceMenuFragment : DialogFragment() {
             return ui.root
         }
         choices.forEach { choice ->
-            val row = inflater.inflate(R.layout.resolution_choice, ui.options, false) as Button
+            val row = SourceMenuRowBinding.inflate(inflater, ui.options, false)
             val duration = choice.frameMs?.let { String.format(Locale.ROOT, "%.2fs", it / 1000.0) }
                 ?: getString(R.string.source_unmeasured)
-            row.text = getString(R.string.source_menu_item, choice.index + 1, sourceName(choice.url), duration)
-            row.setOnClickListener {
+            row.source.text = getString(R.string.source_menu_number, choice.index + 1)
+            row.address.text = sourceName(choice.url)
+            row.frame.text = duration
+            row.root.setOnClickListener {
                 player.switchSourceTo(choice.index)
                 dismiss()
             }
-            ui.options.addView(row)
+            ui.options.addView(row.root)
         }
         return ui.root
     }

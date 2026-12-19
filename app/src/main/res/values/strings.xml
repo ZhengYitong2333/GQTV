@@ -54,8 +54,8 @@
     <string name="source_switched">已切换备用源　%1$d/%2$d</string>
     <string name="source_switch_failed">当前频道没有可切换的备用源</string>
     <string name="source_menu_title">备用源</string>
-    <string name="source_menu_details">%1$d 条线路，首帧时长按倒序排列</string>
-    <string name="source_menu_item">备用源 %1$d　%2$s　首帧 %3$s</string>
+    <string name="source_menu_details">%1$d 条线路，按线路倒序排列</string>
+    <string name="source_menu_number">备用源 %1$d</string>
     <string name="source_unmeasured">暂无实测</string>
     <string name="error_navigation">按 OK 选台 · 按 → 打开设置</string>
     <string name="press_back_again">再按一次退出</string>
