@@ -35,7 +35,6 @@ internal val backupStreams: Map<String, List<String>> = mapOf(
         "http://173.208.212.130:8181/1080p/cctv2.m3u8", // Actual 720p/AAC, channel logo checked 2026-11-25.
         "http://204.12.221.218:8181/3m1080p/cctv2.m3u8", // Actual 720p/AAC; separate resolved origin.
         "http://222.223.41.27:8888/hls/2/index.m3u8",
-        "http://1.24.39.180:9003/hls/2/index.m3u8",
     ),
     "CCTV3" to listOf(
         "http://74.91.26.218:82/live/cctv3hd.m3u8", // 720p
@@ -46,7 +45,6 @@ internal val backupStreams: Map<String, List<String>> = mapOf(
     "CCTV4" to listOf(
         "http://38.75.136.137:98/gslb/dsdqpub/cctv4hd.m3u8?auth=testpub",
         "http://222.223.41.27:8888/hls/4/index.m3u8",
-        "http://1.24.39.180:9003/hls/4/index.m3u8",
     ),
     "CCTV5" to listOf(
         "http://38.75.136.137:98/gslb/dsdqpub/cctv5hd.m3u8?auth=testpub",

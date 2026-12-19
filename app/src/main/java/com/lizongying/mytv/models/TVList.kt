@@ -63,7 +63,7 @@ object TVList {
                     "600001814",
                     "2022576601",
                     ProgramType.Y_PROTO,
-                    false,
+                    true,
                     mustToken = false,
                     0.5F
                 ),
